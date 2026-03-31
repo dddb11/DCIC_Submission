@@ -1,0 +1,1 @@
+python3 main.py fit -c configs/bisai/bisai_large_518_seg_after_cls.yaml --trainer.devices 4 --data.batch_size 4 --compile_disabled

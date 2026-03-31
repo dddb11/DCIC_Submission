@@ -1,0 +1,28 @@
+trainer:
+  max_epochs: 50
+  logger:
+    class_path: lightning.pytorch.loggers.csv_logs.CSVLogger
+    init_args:
+      save_dir: "logs"
+      name: "dcic_train"
+model:
+  class_path: training.mask_classification_panoptic_seg_after_cls.MaskClassificationPanopticSegAfterCls
+  init_args:
+    attn_mask_annealing_enabled: True
+    attn_mask_annealing_start_steps: [10000, 20000, 30000, 40000]
+    attn_mask_annealing_end_steps: [20000, 30000, 40000, 50000]
+    network:
+      class_path: models.eomt_new.EoMT
+      init_args:
+        num_q: 200
+        num_image_classes: 2
+        encoder:
+          class_path: models.vit.ViT
+data:
+  class_path: datasets.dcic_dataset.DcicDataModule
+  init_args:
+    path: /mnt/nas/xuekang/get_data/train_dataset/dataset.json
+    root_dir: "/mnt/nas/xuekang/get_data/train_dataset"
+    img_size: [512,512]
+    num_classes: 2
+    stuff_classes: [0,1]
